@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 176" width="100%" role="img" aria-label="RoadSense AI">
+  <rect x="0.5" y="0.5" width="839" height="175" rx="10" fill="#f6f8fa" fill-opacity="0.55" stroke="#d0d7de" stroke-width="1"/>
+  <text x="26" y="30" font-family='ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace' font-size="10.5" letter-spacing="1.4" fill="#8c959f">PROJECT 02  ·  COMPUTER VISION</text>
+  <rect x="646" y="15" width="168" height="22" rx="11" fill="none" stroke="#d0d7de" stroke-width="1"/>
+  <text x="730" y="30" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace' font-size="10.5" fill="#656d76">PRIVATE / IN PROGRESS</text>
+
+  <text x="26" y="58" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif' font-size="18.5" font-weight="600" fill="#1f2328">RoadSense AI</text>
+  <text x="26" y="79" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#424a53">Automated Road Inspection and Defect Detection Platform</text>
+
+  <text x="26" y="103" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" fill="#656d76">Computer vision pipeline for detecting and reviewing road-surface defects from visual feeds using YOLO models,</text>
+  <text x="26" y="121" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" fill="#656d76">frame-level inference thresholds, and structured inspection outputs. Source repository is not currently public.</text>
+
+  <rect x="26.0" y="132" width="61.2" height="24" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <text x="56.6" y="148" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace' font-size="11" fill="#656d76">Python</text>
+  <rect x="95.2" y="132" width="126.0" height="24" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <text x="158.2" y="148" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace' font-size="11" fill="#656d76">Computer Vision</text>
+  <rect x="229.2" y="132" width="54.0" height="24" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <text x="256.2" y="148" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace' font-size="11" fill="#656d76">YOLO</text>
+  <rect x="291.2" y="132" width="97.2" height="24" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <text x="339.8" y="148" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace' font-size="11" fill="#656d76">Ultralytics</text>
+  <rect x="396.4" y="132" width="126.0" height="24" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <text x="459.4" y="148" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace' font-size="11" fill="#656d76">Data Processing</text>
+</svg>
