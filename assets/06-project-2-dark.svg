@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 168" width="404" height="168" role="img" aria-label="RoadSense-AI project card">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 168" width="404" height="168" role="img" aria-label="EPAM-SPRINTS project card">
   <style>
     @keyframes p2_0 {0%,19.0% { opacity: 0.15; }25.0%,74% { opacity: 1; }88%,96% { opacity: 0.15; }100% { opacity: 0.15; }} .ps0 { animation: p2_0 10s ease-out infinite; }@keyframes p2_1 {0%,21.5% { opacity: 0.15; }27.5%,74% { opacity: 1; }88%,96% { opacity: 0.15; }100% { opacity: 0.15; }} .ps1 { animation: p2_1 10s ease-out infinite; }@keyframes p2_2 {0%,24.0% { opacity: 0.15; }30.0%,74% { opacity: 1; }88%,96% { opacity: 0.15; }100% { opacity: 0.15; }} .ps2 { animation: p2_2 10s ease-out infinite; }@keyframes p2_3 {0%,26.5% { opacity: 0.15; }32.5%,74% { opacity: 1; }88%,96% { opacity: 0.15; }100% { opacity: 0.15; }} .ps3 { animation: p2_3 10s ease-out infinite; }@keyframes p2_4 {0%,29.0% { opacity: 0.15; }35.0%,74% { opacity: 1; }88%,96% { opacity: 0.15; }100% { opacity: 0.15; }} .ps4 { animation: p2_4 10s ease-out infinite; }
   </style>
   <rect width="404" height="168" fill="#0a0a0a"/>
-  <a href="https://github.com/AadeeKanchan/RoadSense-AI" target="_blank">
+  <a href="https://github.com/AadeeKanchan/EPAM-SPRINTS" target="_blank">
     <rect x="0.5" y="0.5" width="403" height="167" rx="12" fill="#0f0f0f" stroke="#281617"/>
     <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
-      <text x="18" y="33" font-size="13" font-weight="700" fill="#ff2a2a">RoadSense-AI</text>
-      <rect x="334" y="19" width="56" height="20" rx="10" fill="#1c0d0e" stroke="#4a1719"/>
-      <text x="362" y="32.5" font-size="10.5" fill="#8b8b8b" text-anchor="middle">Public</text>
-      <text x="18" y="60" font-size="11.5" fill="#e6e6e6">Road defect detection, geospatial map &amp; repair</text><text x="18" y="76" font-size="11.5" fill="#e6e6e6">verification</text>
-      <rect x="18" y="112" width="58" height="20" rx="6" fill="#1c0d0e" stroke="#4a1719"/><text x="47.0" y="125.5" font-size="10.5" fill="#e6e6e6" text-anchor="middle">YOLOv8</text><rect x="82" y="112" width="51" height="20" rx="6" fill="#1c0d0e" stroke="#4a1719"/><text x="107.5" y="125.5" font-size="10.5" fill="#e6e6e6" text-anchor="middle">Flask</text><rect x="139" y="112" width="58" height="20" rx="6" fill="#1c0d0e" stroke="#4a1719"/><text x="168.0" y="125.5" font-size="10.5" fill="#e6e6e6" text-anchor="middle">OpenCV</text><rect x="203" y="112" width="51" height="20" rx="6" fill="#1c0d0e" stroke="#4a1719"/><text x="228.5" y="125.5" font-size="10.5" fill="#e6e6e6" text-anchor="middle">React</text>
+      <text x="18" y="33" font-size="13" font-weight="700" fill="#ff2a2a">EPAM-SPRINTS</text>
+      <rect x="285.6" y="19" width="104.4" height="20" rx="10" fill="#1c0d0e" stroke="#4a1719"/>
+      <text x="337.8" y="32.5" font-size="10.5" fill="#8b8b8b" text-anchor="middle">Public · Fork</text>
+      <text x="18" y="60" font-size="11.5" fill="#e6e6e6">RE:Flow supply chain DAG &amp; disruption</text><text x="18" y="76" font-size="11.5" fill="#e6e6e6">simulation (EPAM Sprints)</text>
+      <rect x="18" y="112" width="65" height="20" rx="6" fill="#1c0d0e" stroke="#4a1719"/><text x="50.5" y="125.5" font-size="10.5" fill="#e6e6e6" text-anchor="middle">FastAPI</text><rect x="89" y="112" width="72" height="20" rx="6" fill="#1c0d0e" stroke="#4a1719"/><text x="125.0" y="125.5" font-size="10.5" fill="#e6e6e6" text-anchor="middle">NetworkX</text><rect x="167" y="112" width="65" height="20" rx="6" fill="#1c0d0e" stroke="#4a1719"/><text x="199.5" y="125.5" font-size="10.5" fill="#e6e6e6" text-anchor="middle">Next.js</text><rect x="238" y="112" width="58" height="20" rx="6" fill="#1c0d0e" stroke="#4a1719"/><text x="267.0" y="125.5" font-size="10.5" fill="#e6e6e6" text-anchor="middle">Docker</text>
       <rect x="18" y="142" width="8" height="8" rx="2" fill="#ff2a2a"/>
       <text x="32" y="150" font-size="11" fill="#8b8b8b">Python · ★ 1</text>
     </g>

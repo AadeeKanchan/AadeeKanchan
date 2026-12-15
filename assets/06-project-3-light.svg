@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 168" width="404" height="168" role="img" aria-label="EPAM-Project-26 project card">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 168" width="404" height="168" role="img" aria-label="RoadSense-AI project card">
   <style>
     @keyframes p3_0 {0%,26.5% { opacity: 0.15; }32.5%,74% { opacity: 1; }88%,96% { opacity: 0.15; }100% { opacity: 0.15; }} .ps0 { animation: p3_0 10s ease-out infinite; }@keyframes p3_1 {0%,29.0% { opacity: 0.15; }35.0%,74% { opacity: 1; }88%,96% { opacity: 0.15; }100% { opacity: 0.15; }} .ps1 { animation: p3_1 10s ease-out infinite; }@keyframes p3_2 {0%,31.5% { opacity: 0.15; }37.5%,74% { opacity: 1; }88%,96% { opacity: 0.15; }100% { opacity: 0.15; }} .ps2 { animation: p3_2 10s ease-out infinite; }@keyframes p3_3 {0%,34.0% { opacity: 0.15; }40.0%,74% { opacity: 1; }88%,96% { opacity: 0.15; }100% { opacity: 0.15; }} .ps3 { animation: p3_3 10s ease-out infinite; }@keyframes p3_4 {0%,36.5% { opacity: 0.15; }42.5%,74% { opacity: 1; }88%,96% { opacity: 0.15; }100% { opacity: 0.15; }} .ps4 { animation: p3_4 10s ease-out infinite; }
   </style>
   <rect width="404" height="168" fill="#f4efe6"/>
-  <a href="https://github.com/AadeeKanchan/EPAM-Project-26" target="_blank">
+  <a href="https://github.com/AadeeKanchan/RoadSense-AI" target="_blank">
     <rect x="0.5" y="0.5" width="403" height="167" rx="12" fill="#faf7f2" stroke="#dcd2c3"/>
     <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
-      <text x="18" y="33" font-size="13" font-weight="700" fill="#d4161c">EPAM-Project-26</text>
-      <rect x="334" y="19" width="56" height="20" rx="10" fill="#fae8e8" stroke="#e3b3b5"/>
-      <text x="362" y="32.5" font-size="10.5" fill="#665f56" text-anchor="middle">Public</text>
-      <text x="18" y="60" font-size="11.5" fill="#1a1a1a">EPAM CoE training solutions in Java DSA &amp; web</text><text x="18" y="76" font-size="11.5" fill="#1a1a1a">case study</text>
-      <rect x="18" y="112" width="44" height="20" rx="6" fill="#fae8e8" stroke="#e3b3b5"/><text x="40.0" y="125.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Java</text><rect x="68" y="112" width="58" height="20" rx="6" fill="#fae8e8" stroke="#e3b3b5"/><text x="97.0" y="125.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Greedy</text><rect x="132" y="112" width="30" height="20" rx="6" fill="#fae8e8" stroke="#e3b3b5"/><text x="147.0" y="125.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">DP</text><rect x="168" y="112" width="51" height="20" rx="6" fill="#fae8e8" stroke="#e3b3b5"/><text x="193.5" y="125.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Trees</text>
+      <text x="18" y="33" font-size="13" font-weight="700" fill="#d4161c">RoadSense-AI</text>
+      <rect x="333.2" y="19" width="56.8" height="20" rx="10" fill="#fae8e8" stroke="#e3b3b5"/>
+      <text x="361.6" y="32.5" font-size="10.5" fill="#665f56" text-anchor="middle">Public</text>
+      <text x="18" y="60" font-size="11.5" fill="#1a1a1a">Road defect detection, geospatial map &amp; repair</text><text x="18" y="76" font-size="11.5" fill="#1a1a1a">verification</text>
+      <rect x="18" y="112" width="58" height="20" rx="6" fill="#fae8e8" stroke="#e3b3b5"/><text x="47.0" y="125.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">YOLOv8</text><rect x="82" y="112" width="51" height="20" rx="6" fill="#fae8e8" stroke="#e3b3b5"/><text x="107.5" y="125.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Flask</text><rect x="139" y="112" width="58" height="20" rx="6" fill="#fae8e8" stroke="#e3b3b5"/><text x="168.0" y="125.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">OpenCV</text><rect x="203" y="112" width="51" height="20" rx="6" fill="#fae8e8" stroke="#e3b3b5"/><text x="228.5" y="125.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">React</text>
       <rect x="18" y="142" width="8" height="8" rx="2" fill="#d4161c"/>
-      <text x="32" y="150" font-size="11" fill="#665f56">Java · ★ 1</text>
+      <text x="32" y="150" font-size="11" fill="#665f56">Python · ★ 1</text>
     </g>
     <g><rect x="330" y="142" width="8" height="8" rx="2" fill="#e6dfd2"/><rect class="ps0" x="330" y="142" width="8" height="8" rx="2" fill="#b31217"/><rect x="342" y="142" width="8" height="8" rx="2" fill="#e6dfd2"/><rect class="ps1" x="342" y="142" width="8" height="8" rx="2" fill="#b31217"/><rect x="354" y="142" width="8" height="8" rx="2" fill="#e6dfd2"/><rect class="ps2" x="354" y="142" width="8" height="8" rx="2" fill="#b31217"/><rect x="366" y="142" width="8" height="8" rx="2" fill="#e6dfd2"/><rect class="ps3" x="366" y="142" width="8" height="8" rx="2" fill="#d4161c"/><rect x="378" y="142" width="8" height="8" rx="2" fill="#e6dfd2"/><rect class="ps4" x="378" y="142" width="8" height="8" rx="2" fill="#d4161c"/></g>
   </a>

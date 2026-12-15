@@ -47,11 +47,11 @@
 </picture>
 
 <p align="center">
-  <a href="https://github.com/AadeeKanchan/Unmanned-Aerial-Vehicles-UAVs-Swarm-and-Simulation-System"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/06-project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/06-project-1-light.svg"><img alt="Unmanned-Aerial-Vehicles-UAVs-Swarm-and-Simulation-System — 3D multi-drone swarm sandbox with NumPy formations &amp; MAVLink" src="./assets/06-project-1-dark.svg" width="404"></picture></a>
-  <a href="https://github.com/AadeeKanchan/RoadSense-AI"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/06-project-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/06-project-2-light.svg"><img alt="RoadSense-AI — Road defect detection, geospatial map &amp; repair verification" src="./assets/06-project-2-dark.svg" width="404"></picture></a>
+  <a href="https://github.com/AadeeKanchan/LeetCode_Problems-Solutions"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/06-project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/06-project-1-light.svg"><img alt="LeetCode_Problems-Solutions — Java solutions for LeetCode DSA problems" src="./assets/06-project-1-dark.svg" width="404"></picture></a>
+  <a href="https://github.com/AadeeKanchan/EPAM-SPRINTS"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/06-project-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/06-project-2-light.svg"><img alt="EPAM-SPRINTS (Fork) — RE:Flow supply chain DAG &amp; disruption simulation (EPAM Sprints)" src="./assets/06-project-2-dark.svg" width="404"></picture></a>
   <br/>
-  <a href="https://github.com/AadeeKanchan/EPAM-Project-26"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/06-project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/06-project-3-light.svg"><img alt="EPAM-Project-26 — EPAM CoE training solutions in Java DSA &amp; web case study" src="./assets/06-project-3-dark.svg" width="404"></picture></a>
-  <a href="https://github.com/AadeeKanchan/Class12-CS-IP-Python-Project-Hospital-Management-System-"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/06-project-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/06-project-4-light.svg"><img alt="Class12-CS-IP-Python-Project-Hospital-Management-System- — Class 12 CS Python &amp; MySQL hospital management CLI app" src="./assets/06-project-4-dark.svg" width="404"></picture></a>
+  <a href="https://github.com/AadeeKanchan/RoadSense-AI"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/06-project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/06-project-3-light.svg"><img alt="RoadSense-AI — Road defect detection, geospatial map &amp; repair verification" src="./assets/06-project-3-dark.svg" width="404"></picture></a>
+  <a href="https://github.com/AadeeKanchan/usecopycat-app-"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/06-project-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/06-project-4-light.svg"><img alt="usecopycat-app- — Privacy-first clipboard sharing, boards &amp; zero-knowledge vault" src="./assets/06-project-4-dark.svg" width="404"></picture></a>
 </p>
 
 <p align="center">
@@ -71,11 +71,11 @@
 ---
 
 <sub>
-Featured:
-<a href="https://github.com/AadeeKanchan/Unmanned-Aerial-Vehicles-UAVs-Swarm-and-Simulation-System">UAV Swarm Simulator</a> ·
-<a href="https://github.com/AadeeKanchan/RoadSense-AI">RoadSense AI</a> ·
-<a href="https://github.com/AadeeKanchan/EPAM-Project-26">EPAM-Project-26</a> ·
-<a href="https://github.com/AadeeKanchan/Class12-CS-IP-Python-Project-Hospital-Management-System-">Hospital Management System</a> ·
+Projects:
+<a href="https://github.com/AadeeKanchan/LeetCode_Problems-Solutions">LeetCode_Problems-Solutions</a> ·
+<a href="https://github.com/AadeeKanchan/EPAM-SPRINTS">EPAM-SPRINTS (Fork)</a> ·
+<a href="https://github.com/AadeeKanchan/RoadSense-AI">RoadSense-AI</a> ·
+<a href="https://github.com/AadeeKanchan/usecopycat-app-">usecopycat-app-</a> ·
 <a href="https://github.com/AadeeKanchan">GitHub</a> ·
 <a href="https://www.linkedin.com/in/aadee-kanchan">LinkedIn</a> ·
 <a href="mailto:aadeekanchan@gmail.com">Email</a>

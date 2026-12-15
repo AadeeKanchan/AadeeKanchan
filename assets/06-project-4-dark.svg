@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 168" width="404" height="168" role="img" aria-label="Class12-CS-IP-Python-Project-Hospital-Management-System- project card">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 168" width="404" height="168" role="img" aria-label="usecopycat-app- project card">
   <style>
     @keyframes p4_0 {0%,34.0% { opacity: 0.15; }40.0%,74% { opacity: 1; }88%,96% { opacity: 0.15; }100% { opacity: 0.15; }} .ps0 { animation: p4_0 10s ease-out infinite; }@keyframes p4_1 {0%,36.5% { opacity: 0.15; }42.5%,74% { opacity: 1; }88%,96% { opacity: 0.15; }100% { opacity: 0.15; }} .ps1 { animation: p4_1 10s ease-out infinite; }@keyframes p4_2 {0%,39.0% { opacity: 0.15; }45.0%,74% { opacity: 1; }88%,96% { opacity: 0.15; }100% { opacity: 0.15; }} .ps2 { animation: p4_2 10s ease-out infinite; }@keyframes p4_3 {0%,41.5% { opacity: 0.15; }47.5%,74% { opacity: 1; }88%,96% { opacity: 0.15; }100% { opacity: 0.15; }} .ps3 { animation: p4_3 10s ease-out infinite; }@keyframes p4_4 {0%,44.0% { opacity: 0.15; }50.0%,74% { opacity: 1; }88%,96% { opacity: 0.15; }100% { opacity: 0.15; }} .ps4 { animation: p4_4 10s ease-out infinite; }
   </style>
   <rect width="404" height="168" fill="#0a0a0a"/>
-  <a href="https://github.com/AadeeKanchan/Class12-CS-IP-Python-Project-Hospital-Management-System-" target="_blank">
+  <a href="https://github.com/AadeeKanchan/usecopycat-app-" target="_blank">
     <rect x="0.5" y="0.5" width="403" height="167" rx="12" fill="#0f0f0f" stroke="#281617"/>
     <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
-      <text x="18" y="33" font-size="13" font-weight="700" fill="#ff2a2a">Class12-CS-IP-Python-Project-</text><text x="18" y="49" font-size="13" font-weight="700" fill="#ff2a2a">Hospital-Management-System-</text>
-      <rect x="334" y="19" width="56" height="20" rx="10" fill="#1c0d0e" stroke="#4a1719"/>
-      <text x="362" y="32.5" font-size="10.5" fill="#8b8b8b" text-anchor="middle">Public</text>
-      <text x="18" y="76" font-size="11.5" fill="#e6e6e6">Class 12 CS Python &amp; MySQL hospital management</text><text x="18" y="92" font-size="11.5" fill="#e6e6e6">CLI app</text>
-      <rect x="18" y="112" width="58" height="20" rx="6" fill="#1c0d0e" stroke="#4a1719"/><text x="47.0" y="125.5" font-size="10.5" fill="#e6e6e6" text-anchor="middle">Python</text><rect x="82" y="112" width="51" height="20" rx="6" fill="#1c0d0e" stroke="#4a1719"/><text x="107.5" y="125.5" font-size="10.5" fill="#e6e6e6" text-anchor="middle">MySQL</text><rect x="139" y="112" width="37" height="20" rx="6" fill="#1c0d0e" stroke="#4a1719"/><text x="157.5" y="125.5" font-size="10.5" fill="#e6e6e6" text-anchor="middle">CLI</text>
+      <text x="18" y="33" font-size="13" font-weight="700" fill="#ff2a2a">usecopycat-app-</text>
+      <rect x="333.2" y="19" width="56.8" height="20" rx="10" fill="#1c0d0e" stroke="#4a1719"/>
+      <text x="361.6" y="32.5" font-size="10.5" fill="#8b8b8b" text-anchor="middle">Public</text>
+      <text x="18" y="60" font-size="11.5" fill="#e6e6e6">Privacy-first clipboard sharing, boards &amp;</text><text x="18" y="76" font-size="11.5" fill="#e6e6e6">zero-knowledge vault</text>
+      <rect x="18" y="112" width="65" height="20" rx="6" fill="#1c0d0e" stroke="#4a1719"/><text x="50.5" y="125.5" font-size="10.5" fill="#e6e6e6" text-anchor="middle">FastAPI</text><rect x="89" y="112" width="86" height="20" rx="6" fill="#1c0d0e" stroke="#4a1719"/><text x="132.0" y="125.5" font-size="10.5" fill="#e6e6e6" text-anchor="middle">PostgreSQL</text><rect x="181" y="112" width="51" height="20" rx="6" fill="#1c0d0e" stroke="#4a1719"/><text x="206.5" y="125.5" font-size="10.5" fill="#e6e6e6" text-anchor="middle">React</text><rect x="238" y="112" width="58" height="20" rx="6" fill="#1c0d0e" stroke="#4a1719"/><text x="267.0" y="125.5" font-size="10.5" fill="#e6e6e6" text-anchor="middle">Docker</text>
       <rect x="18" y="142" width="8" height="8" rx="2" fill="#ff2a2a"/>
-      <text x="32" y="150" font-size="11" fill="#8b8b8b">Python · ★ 3</text>
+      <text x="32" y="150" font-size="11" fill="#8b8b8b">Python · ★ 1</text>
     </g>
     <g><rect x="330" y="142" width="8" height="8" rx="2" fill="#181515"/><rect class="ps0" x="330" y="142" width="8" height="8" rx="2" fill="#c9191f"/><rect x="342" y="142" width="8" height="8" rx="2" fill="#181515"/><rect class="ps1" x="342" y="142" width="8" height="8" rx="2" fill="#c9191f"/><rect x="354" y="142" width="8" height="8" rx="2" fill="#181515"/><rect class="ps2" x="354" y="142" width="8" height="8" rx="2" fill="#c9191f"/><rect x="366" y="142" width="8" height="8" rx="2" fill="#181515"/><rect class="ps3" x="366" y="142" width="8" height="8" rx="2" fill="#ff2a2a"/><rect x="378" y="142" width="8" height="8" rx="2" fill="#181515"/><rect class="ps4" x="378" y="142" width="8" height="8" rx="2" fill="#ff2a2a"/></g>
   </a>
