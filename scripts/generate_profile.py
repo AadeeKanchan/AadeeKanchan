@@ -17,8 +17,6 @@ import base64
 import datetime as dt
 import hashlib
 import html
-import io
-import json
 import os
 import subprocess
 import sys
@@ -26,10 +24,8 @@ from pathlib import Path
 from typing import Any
 
 import requests
-from PIL import Image, ImageEnhance, ImageOps
 
 USERNAME = "AadeeKanchan"
-AVATAR_URL = "https://avatars.githubusercontent.com/u/172427421?s=256"
 ROOT_DIR = Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT_DIR / "assets"
 FONT_STACK = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
@@ -130,7 +126,10 @@ query($login: String!) {
       nodes {
         name
         isFork
+        isPrivate
         stargazerCount
+        url
+        primaryLanguage { name }
       }
     }
   }
@@ -143,12 +142,18 @@ PIXEL_FONT_5X7: dict[str, list[str]] = {
     "E": ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
 }
 
-# Verified project metadata grounded in actual repositories
+# Selected repositories requested for the projects section
 FEATURED_PROJECTS = [
     {
-        "repo": "Unmanned-Aerial-Vehicles-UAVs-Swarm-and-Simulation-System",
-        "desc": "3D multi-drone swarm sandbox with NumPy formations & MAVLink",
-        "chips": ["Ursina", "NumPy", "MAVLink", "pytest"],
+        "repo": "LeetCode_Problems-Solutions",
+        "desc": "Java solutions for LeetCode DSA problems",
+        "chips": ["Java", "DSA", "LeetCode"],
+        "lang": "Java",
+    },
+    {
+        "repo": "EPAM-SPRINTS",
+        "desc": "RE:Flow supply chain DAG & disruption simulation (EPAM Sprints)",
+        "chips": ["FastAPI", "NetworkX", "Next.js", "Docker"],
         "lang": "Python",
     },
     {
@@ -158,15 +163,9 @@ FEATURED_PROJECTS = [
         "lang": "Python",
     },
     {
-        "repo": "EPAM-Project-26",
-        "desc": "EPAM CoE training solutions in Java DSA & web case study",
-        "chips": ["Java", "Greedy", "DP", "Trees"],
-        "lang": "Java",
-    },
-    {
-        "repo": "Class12-CS-IP-Python-Project-Hospital-Management-System-",
-        "desc": "Class 12 CS Python & MySQL hospital management CLI app",
-        "chips": ["Python", "MySQL", "CLI"],
+        "repo": "usecopycat-app-",
+        "desc": "Privacy-first clipboard sharing, boards & zero-knowledge vault",
+        "chips": ["FastAPI", "PostgreSQL", "React", "Docker"],
         "lang": "Python",
     },
 ]
@@ -267,48 +266,6 @@ def fetch_github_data(token: str) -> dict[str, Any]:
     return user
 
 
-def fetch_avatar_matrix(grid_size: int = 32) -> list[list[int]]:
-    """Download GitHub avatar and quantise into 0..4 brightness levels on a grid."""
-    resp = requests.get(AVATAR_URL, timeout=20)
-    resp.raise_for_status()
-    img = Image.open(io.BytesIO(resp.content)).convert("L")
-    w, h = img.size
-    # Tighter portrait crop around head, glasses, and shoulders
-    img = img.crop((int(w * 0.14), 0, int(w * 0.86), int(h * 0.86)))
-    img = ImageOps.autocontrast(img, cutoff=1)
-    img = ImageEnhance.Contrast(img).enhance(1.3)
-    small = img.resize((grid_size, grid_size), Image.Resampling.LANCZOS)
-
-    matrix: list[list[int]] = []
-    for y in range(grid_size):
-        row: list[int] = []
-        for x in range(grid_size):
-            px = small.getpixel((x, y))
-            # Elliptical head/shoulders portrait mask to suppress background string lights
-            nx = (x - (grid_size - 1) * 0.50) / (grid_size * 0.42)
-            ny = (y - (grid_size - 1) * 0.54) / (grid_size * 0.50)
-            in_shoulders = y > grid_size * 0.72 and abs(x - grid_size * 0.5) < grid_size * 0.44
-            dist = (nx * nx + ny * ny) ** 0.5
-            if not in_shoulders and dist > 1.05:
-                px = int(px * 0.18)
-            elif not in_shoulders and dist > 0.88:
-                px = int(px * 0.48)
-
-            if px < 44:
-                lvl = 0
-            elif px < 92:
-                lvl = 1
-            elif px < 140:
-                lvl = 2
-            elif px < 188:
-                lvl = 3
-            else:
-                lvl = 4
-            row.append(lvl)
-        matrix.append(row)
-    return matrix
-
-
 def compute_streaks(weeks: list[dict[str, Any]]) -> tuple[int, int, int]:
     days = [d for w in weeks for d in w["contributionDays"]]
     total = sum(d["contributionCount"] for d in days)
@@ -368,19 +325,19 @@ def section_label_svg(x: int, y: int, title: str, cmd: str, t: dict[str, str]) -
     )
 
 
-def build_header_svg(theme_name: str, portrait: list[list[int]]) -> str:
+def build_header_svg(theme_name: str) -> str:
     t = THEMES[theme_name]
-    w, h = 830, 264
+    w, h = 830, 246
     n_buckets = 20
 
     # Build scatter keyframes
     kf_lines = [
-        f".sq {{ transform-box: fill-box; transform-origin: center; animation-duration: 10s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }}"
+        ".sq { transform-box: fill-box; transform-origin: center; animation-duration: 10s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }"
     ]
     for b in range(n_buckets):
         h_bytes = hashlib.sha256(f"bucket-{b}".encode()).digest()
-        dx = (h_bytes[0] % 73) - 36
-        dy = (h_bytes[1] % 73) - 36
+        dx = (h_bytes[0] % 81) - 40
+        dy = (h_bytes[1] % 65) - 32
         dx2 = -int(dx * 0.65)
         dy2 = int(dy * 0.65)
         delay = (b % 10) * 0.06
@@ -393,57 +350,32 @@ def build_header_svg(theme_name: str, portrait: list[list[int]]) -> str:
             f"}} .b{b} {{ animation-name: sb{b}; animation-delay: {delay:.2f}s; }}"
         )
 
-    # Portrait grid (32x32, step 6.5, total ~208x208 -> centered in 256x264 card: x0=24, y0=28)
-    grid_n = len(portrait)
-    p_step = 208.0 / grid_n
-    px0, py0 = 24.0, 28.0
-    p_bg_rects: list[str] = []
-    p_fg_rects: list[str] = []
-    lvl_colors = {
-        1: t["red_dim"],
-        2: t["red_deep"],
-        3: t["red_mid"],
-        4: t["red"],
-    }
-    bg_sq = p_step - 1.4
-    lvl_sizes = {1: bg_sq * 0.78, 2: bg_sq * 0.86, 3: bg_sq * 0.94, 4: bg_sq}
-
-    for r in range(grid_n):
-        for c in range(grid_n):
-            cx = px0 + c * p_step
-            cy = py0 + r * p_step
-            p_bg_rects.append(
-                f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{bg_sq:.1f}" height="{bg_sq:.1f}" rx="1.2" fill="{t["cell_off"]}"/>'
-            )
-            lvl = portrait[r][c]
-            if lvl > 0:
-                sz = lvl_sizes[lvl]
-                off = (bg_sq - sz) / 2.0
-                bucket = (r * 7 + c * 13 + lvl) % n_buckets
-                p_fg_rects.append(
-                    f'<rect class="sq b{bucket}" x="{cx + off:.1f}" y="{cy + off:.1f}" '
-                    f'width="{sz:.1f}" height="{sz:.1f}" rx="1.2" fill="{lvl_colors[lvl]}"/>'
-                )
-
-    # Wordmark "AADEE" in 5x7 blocks (29 cols x 7 rows, step 16, size 14 -> 462 x 110)
-    word = "AADEE"
-    w_step = 16
+    # Full-width LED matrix (41 cols x 7 rows), with "AADEE" (29x7) centered inside
+    total_cols = 41
+    w_step = 18
     w_sz = 14
-    wx0 = 272 + (558 - (29 * w_step - 2)) // 2  # 320
-    wy0 = 56
+    mx0 = (w - (total_cols * w_step - (w_step - w_sz))) // 2  # 48
+    my0 = 50
+    word_col_start = 6  # (41 - 29) // 2 = 6
+
     w_bg_rects: list[str] = []
+    for r in range(7):
+        for c in range(total_cols):
+            gx = mx0 + c * w_step
+            gy = my0 + r * w_step
+            w_bg_rects.append(
+                f'<rect x="{gx}" y="{gy}" width="{w_sz}" height="{w_sz}" rx="3" fill="{t["cell_off"]}"/>'
+            )
+
     w_fg_rects: list[str] = []
-    col_offset = 0
-    for ch in word:
+    col_offset = word_col_start
+    for ch in "AADEE":
         glyph = PIXEL_FONT_5X7[ch]
         for r in range(7):
             for c in range(5):
-                gx = wx0 + (col_offset + c) * w_step
-                gy = wy0 + r * w_step
-                w_bg_rects.append(
-                    f'<rect x="{gx}" y="{gy}" width="{w_sz}" height="{w_sz}" rx="3" fill="{t["cell_off"]}"/>'
-                )
                 if glyph[r][c] == "1":
+                    gx = mx0 + (col_offset + c) * w_step
+                    gy = my0 + r * w_step
                     bucket = (r * 11 + (col_offset + c) * 5) % n_buckets
                     w_fg_rects.append(
                         f'<rect class="sq b{bucket}" x="{gx}" y="{gy}" width="{w_sz}" height="{w_sz}" rx="3" fill="{t["red"]}"/>'
@@ -458,25 +390,19 @@ def build_header_svg(theme_name: str, portrait: list[list[int]]) -> str:
     {"".join(kf_lines)}
   </style>
   <rect width="{w}" height="{h}" fill="{t["bg"]}"/>
-  <!-- Left portrait card -->
-  <rect x="0.5" y="0.5" width="255" height="{h - 1}" rx="12" fill="{t["card"]}" stroke="{t["border"]}"/>
-  <g>{"".join(p_bg_rects)}</g>
-  <g{glow_attr}>{"".join(p_fg_rects)}</g>
-
-  <!-- Right identity card -->
-  <rect x="272.5" y="0.5" width="557" height="{h - 1}" rx="12" fill="{t["card"]}" stroke="{t["border"]}"/>
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12" fill="{t["card"]}" stroke="{t["border"]}"/>
   <g font-family="{FONT_STACK}">
-    <rect x="298" y="24" width="8" height="8" rx="2" fill="{t["red"]}"/>
-    <text x="312" y="32" font-size="11.5" fill="{t["muted"]}">whoami</text>
-    <text x="804" y="32" font-size="11.5" fill="{t["muted"]}" text-anchor="end">aadee@bhopal</text>
+    <rect x="48" y="22" width="8" height="8" rx="2" fill="{t["red"]}"/>
+    <text x="62" y="30" font-size="11.5" fill="{t["muted"]}">whoami</text>
+    <text x="782" y="30" font-size="11.5" fill="{t["muted"]}" text-anchor="end">aadee@bhopal</text>
   </g>
   <g>{"".join(w_bg_rects)}</g>
   <g{glow_attr}>{"".join(w_fg_rects)}</g>
   <g font-family="{FONT_STACK}">
-    <text x="298" y="198" font-size="13.5" fill="{t["text"]}" font-weight="600">Software developer - AI/ML, computer vision and full-stack</text>
-    <rect x="298" y="219" width="8" height="8" rx="2" fill="{t["red"]}"/>
-    <text x="313" y="227" font-size="12.5" fill="{t["muted"]}">Bhopal, India</text>
-    <text x="804" y="227" font-size="12" fill="{t["muted"]}" text-anchor="end">B.Tech CSE (AI &amp; ML) · LNCTE</text>
+    <text x="48" y="196" font-size="14" fill="{t["text"]}" font-weight="600">Software developer - AI/ML, computer vision and full-stack</text>
+    <rect x="48" y="214" width="8" height="8" rx="2" fill="{t["red"]}"/>
+    <text x="63" y="222" font-size="12.5" fill="{t["muted"]}">Bhopal, India</text>
+    <text x="782" y="222" font-size="12.5" fill="{t["muted"]}" text-anchor="end">B.Tech CSE (AI &amp; ML) · LNCTE</text>
   </g>
 </svg>
 """
@@ -1054,7 +980,7 @@ def build_projects_label_svg(theme_name: str) -> str:
     w, h = 830, 26
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Featured projects">
   <rect width="{w}" height="{h}" fill="{t["bg"]}"/>
-  {section_label_svg(2, 17, "projects", "gh repos list --pinned", t)}
+  {section_label_svg(2, 17, "projects", "gh repos list", t)}
 </svg>
 """
 
@@ -1066,11 +992,19 @@ def build_project_card_svg(theme_name: str, idx: int, proj: dict[str, Any], repo
     stars = repo_node["stargazerCount"] if repo_node else 0
     lang = (repo_node.get("primaryLanguage") or {}).get("name") if repo_node else proj["lang"]
     url = repo_node["url"] if repo_node else f"https://github.com/{USERNAME}/{repo_name}"
-    visibility = "Private" if (repo_node and repo_node.get("isPrivate")) else "Public"
+    is_fork = bool(repo_node.get("isFork")) if repo_node else False
+    if is_fork:
+        visibility = "Public · Fork"
+    elif repo_node and repo_node.get("isPrivate"):
+        visibility = "Private"
+    else:
+        visibility = "Public"
+    pill_w = len(visibility) * 6.8 + 16
+    pill_x = w - 14 - pill_w
     chips = proj["chips"]
 
-    name_lines = wrap_text(repo_name, 36)
-    desc_lines = wrap_text(proj["desc"], 48)
+    name_lines = wrap_text(repo_name, 34)
+    desc_lines = wrap_text(proj["desc"], 46)
 
     # Top corner animated indicator squares (5 squares)
     sq_css = []
@@ -1126,8 +1060,8 @@ def build_project_card_svg(theme_name: str, idx: int, proj: dict[str, Any], repo
     <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12" fill="{t["card"]}" stroke="{t["border"]}"/>
     <g font-family="{FONT_STACK}">
       {"".join(name_svg)}
-      <rect x="334" y="19" width="56" height="20" rx="10" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}"/>
-      <text x="362" y="32.5" font-size="10.5" fill="{t["muted"]}" text-anchor="middle">{visibility}</text>
+      <rect x="{pill_x:.1f}" y="19" width="{pill_w:.1f}" height="20" rx="10" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}"/>
+      <text x="{pill_x + pill_w / 2:.1f}" y="32.5" font-size="10.5" fill="{t["muted"]}" text-anchor="middle">{visibility}</text>
       {"".join(desc_svg)}
       {"".join(chips_svg)}
       <rect x="18" y="142" width="8" height="8" rx="2" fill="{t["red"]}"/>
@@ -1223,21 +1157,20 @@ def main() -> int:
 
     try:
         user = fetch_github_data(token)
-        portrait = fetch_avatar_matrix(32)
     except Exception as exc:
         if args.strict:
             print(f"ERROR: Failed fetching GitHub data: {exc}", file=sys.stderr)
             return 1
-        print(f"WARN: API/avatar fetch failed ({exc}). Keeping existing SVGs.", file=sys.stderr)
+        print(f"WARN: API fetch failed ({exc}). Keeping existing SVGs.", file=sys.stderr)
         return 0
 
     now_utc = dt.datetime.now(dt.timezone.utc)
     total_contributions = user["contributionsCollection"]["contributionCalendar"]["totalContributions"]
-    nonfork_map = {r["name"]: r for r in user["nonForkRepos"]["nodes"]}
+    all_repos_map = {r["name"]: r for r in user["allRepos"]["nodes"]}
 
     outputs: dict[str, str] = {}
     for theme_name in ("dark", "light"):
-        outputs[f"01-header-{theme_name}.svg"] = build_header_svg(theme_name, portrait)
+        outputs[f"01-header-{theme_name}.svg"] = build_header_svg(theme_name)
         outputs[f"02-about-{theme_name}.svg"] = build_about_svg(theme_name, user, now_utc)
         outputs[f"03-stack-{theme_name}.svg"] = build_stack_svg(theme_name, user)
         outputs[f"04-stats-{theme_name}.svg"] = build_stats_svg(theme_name, user)
@@ -1245,7 +1178,7 @@ def main() -> int:
         outputs[f"06-projects-label-{theme_name}.svg"] = build_projects_label_svg(theme_name)
         for idx, proj in enumerate(FEATURED_PROJECTS, start=1):
             outputs[f"06-project-{idx}-{theme_name}.svg"] = build_project_card_svg(
-                theme_name, idx, proj, nonfork_map.get(proj["repo"])
+                theme_name, idx, proj, all_repos_map.get(proj["repo"])
             )
         outputs[f"07-btn-github-{theme_name}.svg"] = build_button_svg(
             theme_name, "GitHub", "github", f"https://github.com/{USERNAME}"
