@@ -152,7 +152,7 @@ FEATURED_PROJECTS = [
     },
     {
         "repo": "EPAM-SPRINTS",
-        "desc": "RE:Flow supply chain DAG & disruption simulation (EPAM Sprints)",
+        "desc": "RE:Flow supply chain DAG & disruption simulation",
         "chips": ["FastAPI", "NetworkX", "Next.js", "Docker"],
         "lang": "Python",
     },
@@ -313,14 +313,12 @@ def svg_header_defs(t: dict[str, str], include_glow: bool = True) -> str:
     return f"<defs>{glow}\n  </defs>"
 
 
-def section_label_svg(x: int, y: int, title: str, cmd: str, t: dict[str, str]) -> str:
+def section_label_svg(x: int, y: int, title: str, t: dict[str, str]) -> str:
     tx = x + 16
-    cx = tx + len(title) * 8 + 10
     return (
         f'<g font-family="{FONT_STACK}" font-size="12.5">'
         f'<rect x="{x}" y="{y - 9}" width="9" height="9" rx="2" fill="{t["red"]}"/>'
         f'<text x="{tx}" y="{y}" fill="{t["text"]}" font-weight="700">{esc(title)}</text>'
-        f'<text x="{cx}" y="{y}" fill="{t["muted"]}">{esc(cmd)}</text>'
         f"</g>"
     )
 
@@ -399,7 +397,7 @@ def build_header_svg(theme_name: str) -> str:
   <g>{"".join(w_bg_rects)}</g>
   <g{glow_attr}>{"".join(w_fg_rects)}</g>
   <g font-family="{FONT_STACK}">
-    <text x="48" y="196" font-size="14" fill="{t["text"]}" font-weight="600">Software developer - AI/ML, computer vision and full-stack</text>
+    <text x="48" y="196" font-size="14" fill="{t["text"]}" font-weight="600">Software Developer · AI/ML &amp; Computer Vision</text>
     <rect x="48" y="214" width="8" height="8" rx="2" fill="{t["red"]}"/>
     <text x="63" y="222" font-size="12.5" fill="{t["muted"]}">Bhopal, India</text>
     <text x="782" y="222" font-size="12.5" fill="{t["muted"]}" text-anchor="end">B.Tech CSE (AI &amp; ML) · LNCTE</text>
@@ -432,12 +430,12 @@ def build_about_svg(theme_name: str, user: dict[str, Any], now_utc: dt.datetime)
     init_sha = user.get("_init_sha", "d54cb9e")
 
     nodes = [
-        (lc_sha, "(HEAD -> main)", "Java DSA (LeetCode); Vice-President of CODE.Ai", lc_date),
-        (rs_sha, "", "built RoadSense AI road defect detection (YOLOv8, Flask, OpenCV)", rs_date),
-        (uav_sha, "", "shipped UAV swarm simulator (Python, Ursina, NumPy, MAVLink, 28 tests)", uav_date),
-        (epam_sha, "", "EPAM CoE 2026 training: Java DSA (Greedy, DP, Trees, Graphs)", epam_date),
-        (c12_sha, "", "built Class 12 Hospital Management System (Python, MySQL)", c12_date),
-        (init_sha, "", "init: B.Tech CSE (AI & ML), LNCTE Bhopal", "2024-2028"),
+        (lc_sha, "Vice-President, CODE.Ai · Java DSA (LeetCode)", lc_date),
+        (rs_sha, "RoadSense AI: road defect detection (YOLOv8, Flask, OpenCV)", rs_date),
+        (uav_sha, "UAV swarm simulator (Python, Ursina, NumPy, MAVLink, 28 tests)", uav_date),
+        (epam_sha, "EPAM CoE 2026 training: Java DSA (Greedy, DP, Trees, Graphs)", epam_date),
+        (c12_sha, "Hospital Management System (Python, MySQL)", c12_date),
+        (init_sha, "B.Tech CSE (AI & ML), LNCTE Bhopal", "2024-2028"),
     ]
 
     # Build staggered row animations
@@ -464,34 +462,28 @@ def build_about_svg(theme_name: str, user: dict[str, Any], now_utc: dt.datetime)
     rows_svg = []
     y0 = 64
     step_y = 35
-    for idx, (sha, branch, msg, rdate) in enumerate(nodes):
+    for idx, (sha, msg, rdate) in enumerate(nodes):
         ry = y0 + idx * step_y
         is_head = idx == 0
         node_fill = t["red"] if is_head else t["red_mid"]
         glow = ' filter="url(#glow)"' if (is_head and theme_name == "dark") else ""
-        msg_x = 122
-        branch_svg = ""
-        if branch:
-            branch_svg = f'<text x="122" y="{ry}" font-size="12" fill="{t["red"]}" font-weight="700">{esc(branch)}</text>'
-            msg_x = 228
 
         rows_svg.append(
             f'<g class="row{idx}" font-family="{FONT_STACK}">'
             f'<rect x="30" y="{ry - 9}" width="10" height="10" rx="2.5" fill="{node_fill}"{glow}/>'
             f'<text x="54" y="{ry}" font-size="12.5" fill="{t["red"] if is_head else t["red_mid"]}" font-weight="700">{esc(sha)}</text>'
-            f"{branch_svg}"
-            f'<text x="{msg_x}" y="{ry}" font-size="12.5" fill="{t["text"]}">{esc(msg)}</text>'
+            f'<text x="126" y="{ry}" font-size="12.5" fill="{t["text"]}">{esc(msg)}</text>'
             f'<text x="808" y="{ry}" font-size="11.5" fill="{t["muted"]}" text-anchor="end">{esc(rdate)}</text>'
             f"</g>"
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="About Aadee Kanchan git log">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="About Aadee Kanchan">
   {svg_header_defs(t)}
   <style>
     {"".join(row_css)}
   </style>
   <rect width="{w}" height="{h}" fill="{t["bg"]}"/>
-  {section_label_svg(2, 16, "about", "git log --graph", t)}
+  {section_label_svg(2, 16, "about", t)}
   <rect x="0.5" y="28.5" width="{w - 1}" height="{h - 29}" rx="12" fill="{t["card"]}" stroke="{t["border"]}"/>
   <g>{"".join(spine_squares)}</g>
   {"".join(rows_svg)}
@@ -591,7 +583,7 @@ def build_stack_svg(theme_name: str, user: dict[str, Any]) -> str:
     {"".join(css_rules)}
   </style>
   <rect width="{w}" height="{h}" fill="{t["bg"]}"/>
-  {section_label_svg(2, 16, "stack", f"ls ~/stack | wc -l  # {count}", t)}
+  {section_label_svg(2, 16, "stack", t)}
   <rect x="0.5" y="28.5" width="{w - 1}" height="{h - 29}" rx="12" fill="{t["card"]}" stroke="{t["border"]}"/>
   {"".join(tiles)}
 </svg>
@@ -770,13 +762,13 @@ def build_stats_svg(theme_name: str, user: dict[str, Any]) -> str:
     {"".join(waffle_css)}
   </style>
   <rect width="{w}" height="{h}" fill="{t["bg"]}"/>
-  {section_label_svg(2, 16, "stats", "gh api graphql --stats", t)}
+  {section_label_svg(2, 16, "stats", t)}
 
   <!-- Left: Activity bar chart -->
   <rect x="0.5" y="28.5" width="406" height="{h - 29}" rx="12" fill="{t["card"]}" stroke="{t["border"]}"/>
   <g font-family="{FONT_STACK}" font-size="12">
     <rect x="20" y="47" width="7" height="7" rx="1.5" fill="{t["red"]}"/>
-    <text x="33" y="55" fill="{t["muted"]}">activity (last 12m + repos)</text>
+    <text x="33" y="55" fill="{t["muted"]}">activity</text>
   </g>
   {"".join(bars_svg)}
 
@@ -784,7 +776,7 @@ def build_stats_svg(theme_name: str, user: dict[str, Any]) -> str:
   <rect x="423.5" y="28.5" width="406" height="{h - 29}" rx="12" fill="{t["card"]}" stroke="{t["border"]}"/>
   <g font-family="{FONT_STACK}" font-size="12">
     <rect x="445" y="47" width="7" height="7" rx="1.5" fill="{t["red"]}"/>
-    <text x="458" y="55" fill="{t["muted"]}">languages (non-fork bytes)</text>
+    <text x="458" y="55" fill="{t["muted"]}">languages</text>
   </g>
   {"".join(waffle_svg)}
   {"".join(legend_svg)}
@@ -909,7 +901,7 @@ def build_streak_svg(theme_name: str, user: dict[str, Any]) -> str:
     {"".join(col_css)}
   </style>
   <rect width="{w}" height="{h}" fill="{t["bg"]}"/>
-  {section_label_svg(2, 16, "streak", "gh streak --52w", t)}
+  {section_label_svg(2, 16, "streak", t)}
   <rect x="0.5" y="28.5" width="{w - 1}" height="{h - 29}" rx="12" fill="{t["card"]}" stroke="{t["border"]}"/>
 
   {"".join(month_svg)}
@@ -925,7 +917,7 @@ def build_streak_svg(theme_name: str, user: dict[str, Any]) -> str:
   <line x1="614" y1="44" x2="614" y2="196" stroke="{t["border"]}" stroke-width="1"/>
   <g font-family="{FONT_STACK}">
     <rect x="632" y="53" width="7" height="7" rx="1.5" fill="{t["red"]}"/>
-    <text x="645" y="60" font-size="11" fill="{t["muted"]}">last year total</text>
+    <text x="645" y="60" font-size="11" fill="{t["muted"]}">contributions</text>
     <text x="632" y="84" font-size="22" font-weight="700" fill="{t["text"]}">{total}</text>
 
     <rect x="632" y="103" width="7" height="7" rx="1.5" fill="{t["red"]}"/>
@@ -978,9 +970,9 @@ def wrap_text(text: str, max_chars: int) -> list[str]:
 def build_projects_label_svg(theme_name: str) -> str:
     t = THEMES[theme_name]
     w, h = 830, 26
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Featured projects">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Projects">
   <rect width="{w}" height="{h}" fill="{t["bg"]}"/>
-  {section_label_svg(2, 17, "projects", "gh repos list", t)}
+  {section_label_svg(2, 17, "projects", t)}
 </svg>
 """
 
@@ -1095,52 +1087,6 @@ def build_button_svg(theme_name: str, label: str, icon_type: str, href: str) -> 
 """
 
 
-def build_footer_svg(theme_name: str, total_contributions: int) -> str:
-    t = THEMES[theme_name]
-    w, h = 830, 108
-    n_squares = 48
-    sq_css = []
-    for k in range(n_squares):
-        s = 4 + k * 0.9
-        e = s + 2.5
-        sq_css.append(
-            f"@keyframes pb{k} {{"
-            f"0%,{s:.1f}% {{ opacity: 0.08; }}"
-            f"{e:.1f}%,75% {{ opacity: 1; }}"
-            f"88%,96% {{ opacity: 0.08; }}"
-            f"100% {{ opacity: 0.08; }}"
-            f"}} .pb{k} {{ animation: pb{k} 10s linear infinite; }}"
-        )
-
-    bar_x0 = 22
-    bar_step = 16.4
-    squares = []
-    for k in range(n_squares):
-        sx = bar_x0 + k * bar_step
-        col = t["red"] if k >= n_squares - 8 else (t["red_mid"] if k >= n_squares // 2 else t["red_deep"])
-        squares.append(
-            f'<rect x="{sx:.1f}" y="72" width="12" height="12" rx="2.5" fill="{t["cell_off"]}"/>'
-            f'<rect class="pb{k}" x="{sx:.1f}" y="72" width="12" height="12" rx="2.5" fill="{col}"/>'
-        )
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="git push origin main terminal footer">
-  <style>
-    {"".join(sq_css)}
-  </style>
-  <rect width="{w}" height="{h}" fill="{t["bg"]}"/>
-  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12" fill="{t["card"]}" stroke="{t["border"]}"/>
-  <g font-family="{FONT_STACK}" font-size="12.5">
-    <rect x="22" y="23" width="8" height="8" rx="2" fill="{t["red"]}"/>
-    <text x="38" y="31" fill="{t["red"]}" font-weight="700">$</text>
-    <text x="52" y="31" fill="{t["text"]}">git push origin main</text>
-    <text x="22" y="54" fill="{t["muted"]}">Writing objects: 100% ({total_contributions}/{total_contributions}), done.</text>
-    <text x="808" y="54" fill="{t["red"]}" text-anchor="end" font-weight="700">100%</text>
-  </g>
-  <g>{"".join(squares)}</g>
-</svg>
-"""
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate GitHub profile SVGs for AadeeKanchan")
     parser.add_argument("--strict", action="store_true", help="Exit non-zero if API or avatar fetch fails")
@@ -1165,7 +1111,6 @@ def main() -> int:
         return 0
 
     now_utc = dt.datetime.now(dt.timezone.utc)
-    total_contributions = user["contributionsCollection"]["contributionCalendar"]["totalContributions"]
     all_repos_map = {r["name"]: r for r in user["allRepos"]["nodes"]}
 
     outputs: dict[str, str] = {}
@@ -1189,7 +1134,6 @@ def main() -> int:
         outputs[f"07-btn-email-{theme_name}.svg"] = build_button_svg(
             theme_name, "Email", "email", "mailto:aadeekanchan@gmail.com"
         )
-        outputs[f"07-footer-{theme_name}.svg"] = build_footer_svg(theme_name, total_contributions)
 
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     for fname, content in outputs.items():
