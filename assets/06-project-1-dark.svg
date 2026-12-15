@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 168" width="404" height="168" role="img" aria-label="Unmanned-Aerial-Vehicles-UAVs-Swarm-and-Simulation-System project card">
+  <style>
+    @keyframes p1_0 {0%,11.5% { opacity: 0.15; }17.5%,74% { opacity: 1; }88%,96% { opacity: 0.15; }100% { opacity: 0.15; }} .ps0 { animation: p1_0 10s ease-out infinite; }@keyframes p1_1 {0%,14.0% { opacity: 0.15; }20.0%,74% { opacity: 1; }88%,96% { opacity: 0.15; }100% { opacity: 0.15; }} .ps1 { animation: p1_1 10s ease-out infinite; }@keyframes p1_2 {0%,16.5% { opacity: 0.15; }22.5%,74% { opacity: 1; }88%,96% { opacity: 0.15; }100% { opacity: 0.15; }} .ps2 { animation: p1_2 10s ease-out infinite; }@keyframes p1_3 {0%,19.0% { opacity: 0.15; }25.0%,74% { opacity: 1; }88%,96% { opacity: 0.15; }100% { opacity: 0.15; }} .ps3 { animation: p1_3 10s ease-out infinite; }@keyframes p1_4 {0%,21.5% { opacity: 0.15; }27.5%,74% { opacity: 1; }88%,96% { opacity: 0.15; }100% { opacity: 0.15; }} .ps4 { animation: p1_4 10s ease-out infinite; }
+  </style>
+  <rect width="404" height="168" fill="#0a0a0a"/>
+  <a href="https://github.com/AadeeKanchan/Unmanned-Aerial-Vehicles-UAVs-Swarm-and-Simulation-System" target="_blank">
+    <rect x="0.5" y="0.5" width="403" height="167" rx="12" fill="#0f0f0f" stroke="#281617"/>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+      <text x="18" y="33" font-size="13" font-weight="700" fill="#ff2a2a">Unmanned-Aerial-Vehicles-UAVs-Swarm-</text><text x="18" y="49" font-size="13" font-weight="700" fill="#ff2a2a">and-Simulation-System</text>
+      <rect x="334" y="19" width="56" height="20" rx="10" fill="#1c0d0e" stroke="#4a1719"/>
+      <text x="362" y="32.5" font-size="10.5" fill="#8b8b8b" text-anchor="middle">Public</text>
+      <text x="18" y="76" font-size="11.5" fill="#e6e6e6">3D multi-drone swarm sandbox with NumPy</text><text x="18" y="92" font-size="11.5" fill="#e6e6e6">formations &amp; MAVLink</text>
+      <rect x="18" y="112" width="58" height="20" rx="6" fill="#1c0d0e" stroke="#4a1719"/><text x="47.0" y="125.5" font-size="10.5" fill="#e6e6e6" text-anchor="middle">Ursina</text><rect x="82" y="112" width="51" height="20" rx="6" fill="#1c0d0e" stroke="#4a1719"/><text x="107.5" y="125.5" font-size="10.5" fill="#e6e6e6" text-anchor="middle">NumPy</text><rect x="139" y="112" width="65" height="20" rx="6" fill="#1c0d0e" stroke="#4a1719"/><text x="171.5" y="125.5" font-size="10.5" fill="#e6e6e6" text-anchor="middle">MAVLink</text><rect x="210" y="112" width="58" height="20" rx="6" fill="#1c0d0e" stroke="#4a1719"/><text x="239.0" y="125.5" font-size="10.5" fill="#e6e6e6" text-anchor="middle">pytest</text>
+      <rect x="18" y="142" width="8" height="8" rx="2" fill="#ff2a2a"/>
+      <text x="32" y="150" font-size="11" fill="#8b8b8b">Python · ★ 4</text>
+    </g>
+    <g><rect x="330" y="142" width="8" height="8" rx="2" fill="#181515"/><rect class="ps0" x="330" y="142" width="8" height="8" rx="2" fill="#c9191f"/><rect x="342" y="142" width="8" height="8" rx="2" fill="#181515"/><rect class="ps1" x="342" y="142" width="8" height="8" rx="2" fill="#c9191f"/><rect x="354" y="142" width="8" height="8" rx="2" fill="#181515"/><rect class="ps2" x="354" y="142" width="8" height="8" rx="2" fill="#c9191f"/><rect x="366" y="142" width="8" height="8" rx="2" fill="#181515"/><rect class="ps3" x="366" y="142" width="8" height="8" rx="2" fill="#ff2a2a"/><rect x="378" y="142" width="8" height="8" rx="2" fill="#181515"/><rect class="ps4" x="378" y="142" width="8" height="8" rx="2" fill="#ff2a2a"/></g>
+  </a>
+</svg>

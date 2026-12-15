@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40" width="160" height="40" role="img" aria-label="LinkedIn">
+  <rect width="160" height="40" fill="#f4efe6"/>
+  <a href="https://www.linkedin.com/in/aadee-kanchan" target="_blank">
+    <rect x="0.5" y="0.5" width="159" height="39" rx="10" fill="#faf7f2" stroke="#dcd2c3"/>
+    <g transform="translate(18,8)"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="#d4161c" stroke-width="1.8"/><circle cx="8.5" cy="9" r="1.1" fill="#1a1a1a"/><path d="M8.5 11.5v5M12 16.5v-5m0 1.8c.5-1.3 3.5-1.5 3.5.7v2.5" stroke="#1a1a1a" stroke-width="1.7" stroke-linecap="round" fill="none"/></g>
+    <text x="52" y="24.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1a1a1a">LinkedIn</text>
+    <rect x="140" y="17" width="6" height="6" rx="1.5" fill="#d4161c"/>
+  </a>
+</svg>
